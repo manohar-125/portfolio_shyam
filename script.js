@@ -344,81 +344,34 @@ function enableSmoothScroll() {
   });
 }
 
-// Highlights the active sidebar item based on current section in viewport.
+// Highlights the active sidebar item based on current scroll position.
 function enableActiveSectionHighlight() {
+  const sections = Array.from(document.querySelectorAll("section"));
   const navLinks = Array.from(document.querySelectorAll(".sidebar-nav .nav-link"));
-  const linksById = new Map(
-    navLinks.map((link) => [link.getAttribute("href")?.replace("#", ""), link])
-  );
-  const visibilityById = new Map();
-  let currentActiveId = "";
 
-  function setActiveLinkById(sectionId) {
-    if (!sectionId || sectionId === currentActiveId) {
-      return;
-    }
+  function setActiveLink() {
+    let currentSection = "";
 
-    navLinks.forEach((link) => link.classList.remove("active"));
-    const link = linksById.get(sectionId);
-    if (link) {
-      link.classList.add("active");
-      currentActiveId = sectionId;
-    }
-  }
+    sections.forEach((section) => {
+      const sectionTop = section.offsetTop - 150;
+      const sectionHeight = section.offsetHeight;
 
-  function pickMostVisibleSection() {
-    let bestId = "";
-    let bestRatio = 0;
-
-    visibilityById.forEach((ratio, id) => {
-      if (ratio > bestRatio) {
-        bestRatio = ratio;
-        bestId = id;
+      if (window.scrollY >= sectionTop && window.scrollY < sectionTop + sectionHeight) {
+        currentSection = section.getAttribute("id") || "";
       }
     });
 
-    if (bestId) {
-      setActiveLinkById(bestId);
-    }
-  }
-
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        visibilityById.set(entry.target.id, entry.isIntersecting ? entry.intersectionRatio : 0);
-      });
-      pickMostVisibleSection();
-    },
-    {
-      root: null,
-      // Focus on the middle viewport band to avoid jitter near boundaries.
-      rootMargin: "-20% 0px -35% 0px",
-      threshold: [0, 0.15, 0.3, 0.45, 0.6, 0.75, 0.9]
-    }
-  );
-
-  SECTION_IDS.forEach((id) => {
-    const section = document.getElementById(id);
-    if (section) {
-      observer.observe(section);
-    }
-  });
-
-  // Keep active state in sync immediately on click while smooth scrolling runs.
-  navLinks.forEach((link) => {
-    link.addEventListener("click", () => {
-      const sectionId = link.getAttribute("href")?.replace("#", "");
-      if (sectionId) {
-        setActiveLinkById(sectionId);
+    navLinks.forEach((link) => {
+      link.classList.remove("active");
+      if (link.getAttribute("href") === `#${currentSection}`) {
+        link.classList.add("active");
       }
     });
-  });
-
-  // Initialize active state when page first loads.
-  const firstSection = SECTION_IDS.find((id) => document.getElementById(id));
-  if (firstSection) {
-    setActiveLinkById(firstSection);
   }
+
+  window.addEventListener("scroll", setActiveLink, { passive: true });
+  window.addEventListener("resize", setActiveLink);
+  setActiveLink();
 }
 
 function showLoadError(error) {
