@@ -1,0 +1,420 @@
+{
+  "name": "Shyam Manohar Gupta",
+  "monogram": "SMG",
+  "role": "Software Engineer | Full-Stack Developer | ML & Systems",
+  "headline": "Software Engineer building scalable applications, resilient backend systems, and data-driven solutions.",
+  "status": "Available for Opportunities",
+  "openTo": "Full-Time & Remote Tech Roles",
+  "profileImage": "profile_image.png",
+  "heroGreeting": "Welcome to my engineering workspace",
+  "intro": "Software engineer experienced across full-stack web and mobile development, backend architecture, databases, cloud infrastructure, and applied machine learning. Focused on writing clean, maintainable code and solving real-world engineering problems.",
+  "about": "Software engineer experienced across full-stack web and mobile development, backend architecture, databases, cloud infrastructure, and applied machine learning. Focused on writing clean, maintainable code and solving real-world engineering problems.",
+  "kpis": [
+    {
+      "value": "BrickX.ai",
+      "label": "Associate Software Engineer"
+    },
+    {
+      "value": "8.4 CGPA",
+      "label": "MCA · Univ. of Hyderabad"
+    },
+    {
+      "value": "AIR 919",
+      "label": "NIMCET Top 2% · 150+ LeetCode"
+    }
+  ],
+  "skills": [
+    "Java",
+    "Python",
+    "TypeScript",
+    "JavaScript",
+    "SQL",
+    "C",
+    "React.js",
+    "Next.js",
+    "React Native",
+    "Expo",
+    "Tailwind CSS",
+    "Node.js",
+    "NestJS",
+    "Express.js",
+    "REST APIs",
+    "Prisma ORM",
+    "RAG",
+    "LLM Integration",
+    "Vector Databases",
+    "Computer Vision",
+    "OpenCV",
+    "Scikit-learn",
+    "Pandas",
+    "NumPy",
+    "PostgreSQL",
+    "MySQL",
+    "MongoDB",
+    "Redis",
+    "Google Cloud Platform",
+    "Docker",
+    "Git",
+    "Postman"
+  ],
+  "skillCategories": [
+    {
+      "id": "languages",
+      "label": "Languages",
+      "skills": ["Java", "Python", "TypeScript", "JavaScript", "SQL", "C"]
+    },
+    {
+      "id": "frontend",
+      "label": "Frontend",
+      "skills": ["React.js", "Next.js", "React Native", "Expo", "Tailwind CSS"]
+    },
+    {
+      "id": "backend",
+      "label": "Backend & DB",
+      "skills": ["Node.js", "NestJS", "Express.js", "REST APIs", "Prisma ORM", "PostgreSQL", "MySQL", "MongoDB", "Redis"]
+    },
+    {
+      "id": "aiml",
+      "label": "AI & ML",
+      "skills": ["RAG", "LLM Integration", "Vector Databases", "Computer Vision", "OpenCV", "Scikit-learn", "Pandas", "NumPy"]
+    },
+    {
+      "id": "devops",
+      "label": "Cloud & DevOps",
+      "skills": ["Google Cloud Platform", "Docker", "Git", "Postman"]
+    }
+  ],
+  "projects": [
+    {
+      "id": "hrms-ai",
+      "name": "HRMS AI – Local-First RAG & Tool-Routing Service",
+      "category": "AI & RAG Systems",
+      "domain": "ai-data",
+      "period": "2026",
+      "metrics": "FastAPI + ChromaDB + Ollama · Redis-Cached Hybrid RAG",
+      "description": "Local-first FastAPI HRMS assistant combining ChromaDB policy retrieval, Ollama LLM synthesis, Redis response caching, and dynamic tool routing to live HRMS REST and computer-vision detection APIs.",
+      "stack": ["Python", "FastAPI", "ChromaDB", "Ollama", "Redis", "Pydantic"],
+      "links": [
+        {
+          "label": "Source Code",
+          "url": "https://github.com/manohar-125/hrms_ai"
+        }
+      ],
+      "highlights": [
+        "Routes incoming /chat queries dynamically between ChromaDB policy/document RAG, live HRMS REST APIs, and vision detection endpoints (face, dress, object, vehicle).",
+        "Accelerates repeated employee queries with Redis answer caching and validates structured tool invocations using Pydantic schemas.",
+        "Runs fully local-first inference with Ollama and Sentence-Transformers embeddings plus PyMuPDF/PyTesseract document ingestion."
+      ],
+      "architecture": [
+        {
+          "layer": "01 · INGRESS & CACHE",
+          "title": "FastAPI Chat Endpoint & Redis Cache",
+          "detail": "Serves POST /chat and GET /health; checks Redis cache before invoking downstream retrieval or tool execution.",
+          "tech": "FastAPI + Redis"
+        },
+        {
+          "layer": "02 · INTENT ROUTER",
+          "title": "RAG vs. Tool Planner",
+          "detail": "Classifies queries into Policy RAG retrieval, live HRMS REST tool calls, or Vision API pipelines.",
+          "tech": "Pydantic Router",
+          "accent": true
+        },
+        {
+          "layer": "03 · RETRIEVAL & TOOLS",
+          "title": "ChromaDB Vector Store / HRMS APIs",
+          "detail": "Fetches policy chunks via Sentence-Transformers embeddings or executes validated operational REST calls.",
+          "tech": "ChromaDB + REST"
+        },
+        {
+          "layer": "04 · SYNTHESIS",
+          "title": "Local LLM Attribution Engine",
+          "detail": "Summarizes retrieved context or JSON payloads into grounded answers with source metadata.",
+          "tech": "Ollama LLM"
+        }
+      ],
+      "sandbox": {
+        "type": "rag-router",
+        "title": "Interactive Hybrid RAG & Tool-Router Simulator",
+        "subtitle": "Dispatch employee queries to inspect Redis cache lookup, intent routing (Policy RAG vs. HRMS REST vs. Vision API), and grounded output."
+      }
+    },
+    {
+      "id": "drive-ease",
+      "name": "DriveEase – Driving License Management System",
+      "category": "Full-Stack (MERN)",
+      "domain": "fullstack",
+      "period": "2026",
+      "metrics": "3-Role RBAC (Applicant · Supervisor · Admin) · PDF Licensing",
+      "description": "Full-stack MERN platform digitizing the driving license workflow—covering applicant registration, document verification, proctored learner and practical road tests, supervisor grading, and automated PDF license generation.",
+      "stack": ["React", "Node.js", "Express.js", "MongoDB", "REST APIs", "RBAC"],
+      "links": [
+        {
+          "label": "Source Code",
+          "url": "https://github.com/manohar-125/Drive-Ease"
+        }
+      ],
+      "highlights": [
+        "Engineered separate Applicant, Supervisor, and Admin workflows backed by REST APIs, authentication, and strict role-based access control.",
+        "Built automated learner test evaluation alongside supervisor-scored practical road test rubrics and candidate verification queues.",
+        "Integrated end-to-end status tracking and automated PDF license/report generation persisted in MongoDB."
+      ],
+      "architecture": [
+        {
+          "layer": "01 · FRONTEND",
+          "title": "Role-Scoped React Portal",
+          "detail": "Dedicated dashboards for Applicants, Supervisors, and Admins with test proctoring and document uploads.",
+          "tech": "React.js"
+        },
+        {
+          "layer": "02 · API & AUTH",
+          "title": "Express REST & RBAC Middleware",
+          "detail": "Validates JWT sessions and enforces role permissions across application and grading routes.",
+          "tech": "Node + Express",
+          "accent": true
+        },
+        {
+          "layer": "03 · WORKFLOW ENGINE",
+          "title": "Verification & Assessment Pipeline",
+          "detail": "Coordinates document checks, learner exam scoring, practical road ratings, and PDF generation.",
+          "tech": "REST + PDF"
+        },
+        {
+          "layer": "04 · PERSISTENCE",
+          "title": "Document & Candidate Store",
+          "detail": "Stores user profiles, verification records, test scores, and license state transitions.",
+          "tech": "MongoDB"
+        }
+      ],
+      "sandbox": {
+        "type": "workflow-stepper",
+        "title": "Interactive Driving License Lifecycle Simulator",
+        "subtitle": "Step through Applicant, Supervisor, and Admin state transitions or simulate document rejection branches."
+      }
+    },
+    {
+      "id": "expense-tracker-v2",
+      "name": "Expense Tracker – Full-Stack Mobile Monorepo",
+      "category": "Mobile & Backend Monorepo",
+      "domain": "fullstack",
+      "period": "2026",
+      "metrics": "React Native (Expo) + NestJS + Prisma · Category Budgets",
+      "description": "TypeScript monorepo combining an Expo Router mobile app with a NestJS + Prisma PostgreSQL API—supporting user-scoped auth, hierarchical categories, vendors, saved entries, monthly/category budgets, and investment tracking.",
+      "stack": ["React Native", "Expo", "NestJS", "Prisma ORM", "PostgreSQL", "TypeScript"],
+      "links": [
+        {
+          "label": "Source Code",
+          "url": "https://github.com/manohar-125/expense_tracker_v2"
+        }
+      ],
+      "highlights": [
+        "Structured a shared TypeScript monorepo across apps/mobile (Expo Router tabs), apps/api (NestJS modules), and packages/shared.",
+        "Designed a multi-entity Prisma schema covering User, Category, SubCategory, Vendor, Expense, SavedEntry, MonthlyBudget, and CategoryBudget with soft deletes.",
+        "Implemented modular NestJS endpoints for auth, expenses, categories, and vendors consumed by a cross-platform iOS/Android Expo Go client."
+      ],
+      "architecture": [
+        {
+          "layer": "01 · MOBILE CLIENT",
+          "title": "Expo Router Tabbed App",
+          "detail": "React Native (Expo SDK) screens for Dashboard, Expenses, Add Entry, and Detail/Edit flows.",
+          "tech": "React Native"
+        },
+        {
+          "layer": "02 · SHARED TYPES",
+          "title": "Monorepo Contract Package",
+          "detail": "Shares TypeScript DTOs, budget enums, and validation contracts between mobile and backend.",
+          "tech": "TypeScript",
+          "accent": true
+        },
+        {
+          "layer": "03 · API SERVICE",
+          "title": "Modular NestJS REST Backend",
+          "detail": "Exposes auth, expenses, categories, and vendors modules with user-scoped access control.",
+          "tech": "NestJS"
+        },
+        {
+          "layer": "04 · PERSISTENCE",
+          "title": "Prisma ORM + PostgreSQL",
+          "detail": "Normalized relational models with monthlyBudgetLimit tracking and indexed soft-delete timestamps.",
+          "tech": "Prisma + PG"
+        }
+      ],
+      "sandbox": {
+        "type": "expense-tracker",
+        "title": "Interactive Mobile Expense & Category Budget Simulator",
+        "subtitle": "Log expenses by category and vendor to watch monthlyBudgetLimit thresholds and NestJS + Prisma payloads update live."
+      }
+    },
+    {
+      "id": "university-timetable",
+      "name": "University Timetable & Elective Allotment System",
+      "category": "Algorithms & Optimization",
+      "domain": "ai-data",
+      "period": "2026",
+      "metrics": "O(V + E) Greedy Graph Coloring · 0 Clashes · Preference Allotment",
+      "description": "Developed at SCIS, University of Hyderabad with two integrated modules: an automated clash-free Timetable Scheduler using greedy graph coloring and an Elective Allocation System optimizing student course preferences.",
+      "stack": ["Python", "Graph Coloring", "Data Structures", "Algorithms"],
+      "links": [
+        {
+          "label": "Source Code",
+          "url": "https://github.com/manohar-125/University-Timetable-and-Elective-Allotment-System"
+        }
+      ],
+      "highlights": [
+        "Modeled courses as graph vertices and shared faculty/cohort constraints as undirected edges for chromatic slot assignment.",
+        "Applied degree-ordered greedy graph coloring to minimize required time slots while guaranteeing zero scheduling clashes.",
+        "Engineered an Elective Allocation module balancing seat capacities against ranked student preferences."
+      ],
+      "architecture": [
+        {
+          "layer": "01 · INPUT",
+          "title": "Courses, Faculty & Preference Matrix",
+          "detail": "Ingests course enrollments, instructor assignments, and student elective preference rankings.",
+          "tech": "Python"
+        },
+        {
+          "layer": "02 · GRAPH ENGINE",
+          "title": "Conflict Adjacency Builder",
+          "detail": "Connects course vertices sharing faculty or student cohorts into an undirected conflict graph.",
+          "tech": "Data Structures",
+          "accent": true
+        },
+        {
+          "layer": "03 · SOLVER",
+          "title": "Greedy Coloring & Allotment",
+          "detail": "Assigns minimum non-conflicting time slots and resolves elective seat allocations.",
+          "tech": "Algorithms"
+        },
+        {
+          "layer": "04 · VERIFICATION",
+          "title": "Clash-Free Timetable Output",
+          "detail": "Validates zero hard-constraint overlaps across all rooms, faculty, and student batches.",
+          "tech": "0 Clashes"
+        }
+      ],
+      "sandbox": {
+        "type": "graph-coloring",
+        "title": "Interactive Conflict Graph & Greedy Slot Solver",
+        "subtitle": "Toggle shared cohort/faculty conflict edges and watch Greedy Graph Coloring assign clash-free time slots."
+      }
+    },
+    {
+      "id": "staff-sphere",
+      "name": "Staff Sphere – Employee Management System",
+      "category": "Backend & Java",
+      "domain": "fullstack",
+      "period": "2025 – 2026",
+      "metrics": "jBCrypt Auth + RBAC · MVC & DAO · MySQL JDBC",
+      "description": "Java-based employee management application built with Swing, MVC, and DAO architecture—featuring BCrypt password hashing, role-based access control across users and employees schemas, full CRUD operations, and optimized JDBC queries.",
+      "stack": ["Java", "Swing", "JDBC", "MySQL", "jBCrypt", "MVC"],
+      "links": [
+        {
+          "label": "Source Code",
+          "url": "https://github.com/manohar-125/Staff-Sphere"
+        }
+      ],
+      "highlights": [
+        "Separated Swing UI views, service controllers, and DAO classes to keep business logic decoupled from SQL persistence.",
+        "Secured authentication with jBCrypt hashing and role-scoped authorization across Admin and Employee accounts.",
+        "Designed normalized MySQL users and employees schemas with parameterized JDBC PreparedStatements."
+      ],
+      "architecture": [
+        {
+          "layer": "01 · UI & AUTH",
+          "title": "Swing Client & jBCrypt Gate",
+          "detail": "Verifies BCrypt-hashed credentials and establishes role-scoped dashboard permissions.",
+          "tech": "Java + jBCrypt"
+        },
+        {
+          "layer": "02 · CONTROLLER",
+          "title": "MVC Service & RBAC Guard",
+          "detail": "Routes staff creation, salary updates, and directory lookups based on caller role.",
+          "tech": "Java / MVC",
+          "accent": true
+        },
+        {
+          "layer": "03 · DAO LAYER",
+          "title": "Parameterized JDBC Queries",
+          "detail": "Executes safe PreparedStatements against users and employees tables.",
+          "tech": "JDBC"
+        },
+        {
+          "layer": "04 · STORAGE",
+          "title": "MySQL Relational Database",
+          "detail": "Persists employee codes, departments, designations, salaries, and audit timestamps.",
+          "tech": "MySQL 9"
+        }
+      ],
+      "sandbox": {
+        "type": "rbac-api",
+        "title": "Interactive RBAC & JDBC DAO Policy Tester",
+        "subtitle": "Toggle caller role (ADMIN, EMPLOYEE, GUEST) and dispatch CRUD operations to inspect RBAC and SQL execution."
+      }
+    }
+  ],
+  "experience": [
+    {
+      "title": "Associate Software Engineer — Full-Time",
+      "company": "BrickX.ai",
+      "period": "Sep 2026 – Present",
+      "description": "Developing and deploying production features for Construction OS using NestJS, Next.js, React Native, PostgreSQL, and Google Cloud. Integrating AI models and agents to analyze text, images, videos, and call recordings for insights, forecasting, and proactive project alerts, alongside multi-tenant architecture, RBAC, and tenant isolation.",
+      "highlights": ["NestJS", "Next.js", "React Native", "PostgreSQL", "GCP", "AI Agents", "Multi-Tenant RBAC"]
+    },
+    {
+      "title": "Full Stack Developer Intern",
+      "company": "BrickX.ai",
+      "period": "Jun 2026 – Aug 2026",
+      "description": "Contributed to Construction OS by developing application features and backend services in an Agile environment. Worked across core application workflows, testing, debugging, and end-to-end feature delivery.",
+      "highlights": ["Construction OS", "Backend Services", "Agile Delivery"]
+    },
+    {
+      "title": "AI Engineer Intern",
+      "company": "Nighwan Technology Pvt. Ltd.",
+      "period": "Jan 2026 – May 2026",
+      "description": "Developed AI-powered applications using Python, Computer Vision, RAG, and REST APIs. Built a RAG-based HRMS assistant and contributed to vehicle number plate detection.",
+      "highlights": ["Python", "RAG", "Computer Vision", "REST APIs", "HRMS AI"]
+    }
+  ],
+  "education": [
+    {
+      "degree": "Master of Computer Applications (MCA)",
+      "institution": "University of Hyderabad",
+      "location": "Hyderabad, India",
+      "score": "CGPA: 8.4",
+      "period": "Aug 2024 – May 2026",
+      "description": "CGPA: 8.4. Focused on Data Structures, DBMS, Operating Systems, Machine Learning, and Software Engineering."
+    },
+    {
+      "degree": "Bachelor of Science – Computer Science",
+      "institution": "University of Allahabad",
+      "location": "Prayagraj, India",
+      "score": "69.70%",
+      "period": "Nov 2020 – June 2023",
+      "description": "Percentage: 69.70%. Studied core subjects including Computer Networks, Databases, and Programming."
+    }
+  ],
+  "achievements": [
+    "AIR 919 in NIMCET 2024 — Top 2% among 40,000+ candidates.",
+    "GirlScript Summer of Code 2025 Contributor.",
+    "Solved 150+ DSA problems on LeetCode."
+  ],
+  "resume": {
+    "file": "Shyam_Resume.pdf",
+    "label": "Download Resume",
+    "description": "Latest resume — Associate Software Engineer | Full Stack Developer | AI Engineer."
+  },
+  "socials": {
+    "email": "shyam.manohar1807@gmail.com",
+    "linkedin": "https://www.linkedin.com/in/shyam-manohar-gupta-a12726230/",
+    "github": "https://github.com/manohar-125",
+    "leetcode": "https://leetcode.com/u/shyammanohar_1807/",
+    "portfolio": "https://69f3a605a1ed9da448a0bb2d--incredible-macaron-bf1d63.netlify.app/"
+  },
+  "contact": {
+    "email": "shyam.manohar1807@gmail.com",
+    "phone": "+91-9305562163",
+    "location": "Hyderabad, India",
+    "linkedin": "https://www.linkedin.com/in/shyam-manohar-gupta-a12726230/",
+    "github": "https://github.com/manohar-125",
+    "leetcode": "https://leetcode.com/u/shyammanohar_1807/"
+  }
+}

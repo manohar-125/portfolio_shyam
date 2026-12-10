@@ -1,86 +1,36 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Portfolio</title>
-    <link rel="stylesheet" href="style.css" />
+    <title>Shyam Manohar Gupta — Software Engineer</title>
+    <meta
+      name="description"
+      content="Portfolio for Shyam Manohar Gupta — Software Engineer building scalable applications, resilient backend systems, and data-driven solutions."
+    />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("portfolio-theme");
+          if (saved === "light") {
+            document.documentElement.classList.remove("dark");
+          } else {
+            document.documentElement.classList.add("dark");
+          }
+        } catch (e) {
+          document.documentElement.classList.add("dark");
+        }
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;700&family=Syne:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
   </head>
-  <body>
-    <div class="page-layout">
-      <!-- Sidebar: profile + navigation -->
-      <aside class="sidebar">
-        <div class="profile-card">
-          <img id="profile-image" class="profile-image" src="" alt="Profile photo" />
-          <h1 id="profile-name" class="profile-name"></h1>
-          <p id="profile-role" class="profile-role"></p>
-        </div>
-
-        <nav class="sidebar-nav" aria-label="Primary">
-          <a class="nav-link" href="#hero">Home</a>
-          <a class="nav-link" href="#about">About</a>
-          <a class="nav-link" href="#experience">Experience</a>
-          <a class="nav-link" href="#projects">Projects</a>
-          <a class="nav-link" href="#skills">Skills</a>
-          <a class="nav-link" href="#education">Education</a>
-          <a class="nav-link" href="#resume">Resume</a>
-          <a class="nav-link" href="#contact">Contact</a>
-        </nav>
-      </aside>
-
-      <!-- Main content: all sections populated from data.json -->
-      <main class="main-content">
-        <section id="hero" class="section section-hero">
-          <p id="hero-greeting" class="hero-greeting"></p>
-          <h2 id="hero-title" class="hero-title"></h2>
-          <p id="hero-intro" class="hero-intro"></p>
-          <div class="hero-actions">
-            <a id="contact-btn" class="btn btn-secondary" href="#contact">Contact Me</a>
-            <a id="linkedin-btn" class="btn btn-primary is-hidden" href="#">LinkedIn</a>
-            <a id="github-btn" class="btn btn-secondary is-hidden" href="#">GitHub</a>
-          </div>
-        </section>
-
-        <section id="about" class="section">
-          <h2 class="section-title">About</h2>
-          <p id="about-text" class="section-text"></p>
-        </section>
-
-        <section id="experience" class="section">
-          <h2 class="section-title">Experience</h2>
-          <div id="experience-list" class="cards-column"></div>
-        </section>
-
-        <section id="projects" class="section">
-          <h2 class="section-title">Projects</h2>
-          <div id="projects-list" class="cards-grid"></div>
-        </section>
-
-        <section id="skills" class="section">
-          <h2 class="section-title">Skills</h2>
-          <ul id="skills-list" class="skills-list"></ul>
-        </section>
-
-        <section id="education" class="section">
-          <h2 class="section-title">Education</h2>
-          <div id="education-list" class="cards-column"></div>
-        </section>
-
-        <section id="resume" class="section">
-          <h2 class="section-title">Resume</h2>
-          <p id="resume-description" class="section-text"></p>
-          <div class="resume-container">
-            <iframe id="resume-frame" class="resume-frame" title="Resume preview"></iframe>
-          </div>
-        </section>
-
-        <section id="contact" class="section">
-          <h2 class="section-title">Contact</h2>
-          <div id="contact-list" class="contact-list"></div>
-        </section>
-      </main>
-    </div>
-
-    <script src="script.js"></script>
+  <body class="antialiased selection:bg-emerald-500/25 selection:text-emerald-500">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
