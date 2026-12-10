@@ -71,23 +71,23 @@ export function FooterCTA({
           {data.about}
         </p>
 
-        <div className="mt-10 flex flex-wrap items-center gap-3">
+        <div className="mt-8 flex flex-wrap items-center gap-2">
           {email && (
             <Magnetic strength={0.28}>
               <button
                 type="button"
                 onClick={onCopyEmail}
                 data-cursor="COPY"
-                className="inline-flex min-h-[46px] items-center gap-2.5 rounded-full bg-[var(--text-primary)] px-6 text-xs font-semibold uppercase tracking-wider text-[var(--bg-primary)] transition hover:bg-[var(--accent)] hover:text-white"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[var(--text-primary)] px-3 py-1.5 text-xs font-semibold text-[var(--bg-primary)] transition hover:bg-[var(--accent)] hover:text-white"
               >
                 {copiedEmail ? (
                   <>
-                    <Check className="h-4 w-4" />
+                    <Check className="h-3.5 w-3.5" />
                     <span>Copied {email}</span>
                   </>
                 ) : (
                   <>
-                    <Copy className="h-4 w-4" />
+                    <Copy className="h-3.5 w-3.5" />
                     <span>Copy Email</span>
                   </>
                 )}
@@ -100,10 +100,10 @@ export function FooterCTA({
               type="button"
               onClick={onOpenResume}
               data-cursor="OPEN ↗"
-              className="inline-flex min-h-[46px] items-center gap-2 rounded-full bg-[var(--accent)] px-6 text-xs font-semibold uppercase tracking-wider text-white transition hover:opacity-90"
+              className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent)] px-3 py-1.5 text-xs font-semibold text-white transition hover:opacity-90"
             >
               <span>Resume</span>
-              <ArrowUpRight className="h-4 w-4" />
+              <ArrowUpRight className="h-3.5 w-3.5" />
             </button>
           </Magnetic>
 
@@ -112,9 +112,9 @@ export function FooterCTA({
               type="button"
               onClick={onDownloadResume}
               data-cursor="DOWNLOAD"
-              className="inline-flex min-h-[46px] items-center gap-2 rounded-full border border-[var(--accent)]/40 bg-[var(--accent-soft)] px-6 text-xs font-semibold uppercase tracking-wider text-[var(--accent)] transition hover:bg-[var(--accent)] hover:text-white"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[var(--accent)]/40 bg-[var(--accent-soft)] px-3 py-1.5 text-xs font-semibold text-[var(--accent)] transition hover:bg-[var(--accent)] hover:text-white"
             >
-              <Download className="h-4 w-4" />
+              <Download className="h-3.5 w-3.5" />
               <span>Download PDF</span>
             </button>
           </Magnetic>
@@ -126,9 +126,9 @@ export function FooterCTA({
                 target="_blank"
                 rel="noopener noreferrer"
                 data-cursor="OPEN ↗"
-                className="inline-flex min-h-[46px] items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-5 text-xs font-medium text-[var(--text-primary)] transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-1.5 text-xs font-medium text-[var(--text-primary)] transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
               >
-                <Github className="h-4 w-4" />
+                <Github className="h-3.5 w-3.5" />
                 <span>GitHub</span>
                 <ArrowUpRight className="h-3.5 w-3.5" />
               </a>
@@ -142,9 +142,9 @@ export function FooterCTA({
                 target="_blank"
                 rel="noopener noreferrer"
                 data-cursor="OPEN ↗"
-                className="inline-flex min-h-[46px] items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-5 text-xs font-medium text-[var(--text-primary)] transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-1.5 text-xs font-medium text-[var(--text-primary)] transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
               >
-                <Linkedin className="h-4 w-4" />
+                <Linkedin className="h-3.5 w-3.5" />
                 <span>LinkedIn</span>
                 <ArrowUpRight className="h-3.5 w-3.5" />
               </a>
@@ -158,9 +158,9 @@ export function FooterCTA({
                 target="_blank"
                 rel="noopener noreferrer"
                 data-cursor="OPEN ↗"
-                className="inline-flex min-h-[46px] items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-5 text-xs font-medium text-[var(--text-primary)] transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-1.5 text-xs font-medium text-[var(--text-primary)] transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
               >
-                <Code2 className="h-4 w-4" />
+                <Code2 className="h-3.5 w-3.5" />
                 <span>LeetCode</span>
                 <ArrowUpRight className="h-3.5 w-3.5" />
               </a>

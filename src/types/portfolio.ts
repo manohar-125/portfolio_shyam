@@ -5,8 +5,7 @@ export type SandboxType =
   | "rag-router"
   | "rbac-api"
   | "expense-tracker"
-  | "graph-coloring"
-  | "workflow-stepper";
+  | "graph-coloring";
 
 export interface ProjectLink {
   label: string;

@@ -36,7 +36,7 @@ export function ProjectDeepDiveModal({
   const tabs: { id: ModalTab; label: string }[] = [
     { id: "architecture", label: "System Architecture" },
     { id: "highlights", label: "Highlights & Code" },
-    { id: "sandbox", label: "Interactive Sandbox" }
+    ...(project.sandbox ? [{ id: "sandbox" as const, label: "Interactive Sandbox" }] : [])
   ];
 
   return (
@@ -183,8 +183,24 @@ export function ProjectDeepDiveModal({
 
               <div className="space-y-2.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-4">
                 <div className="font-mono text-[11px] uppercase tracking-wider text-[var(--text-muted)]">
-                  Repository &amp; Source
+                  Links &amp; Source
                 </div>
+
+                {project.liveUrl && (
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-between rounded-lg border border-[var(--accent)]/40 bg-[var(--accent-soft)] p-3 text-sm font-semibold text-[var(--accent)] transition hover:border-[var(--accent)]"
+                  >
+                    <span className="flex items-center gap-2">
+                      <ExternalLink className="h-4 w-4" />
+                      <span>Live Demo ↗</span>
+                    </span>
+                    <ArrowUpRight className="h-4 w-4" />
+                  </a>
+                )}
+
                 {project.links && project.links.length > 0 ? (
                   project.links.map((link) => (
                     <a
@@ -226,7 +242,9 @@ export function ProjectDeepDiveModal({
             </div>
           )}
 
-          {activeTab === "sandbox" && <ProjectSandbox project={project} />}
+          {activeTab === "sandbox" && project.sandbox && (
+            <ProjectSandbox project={project} />
+          )}
         </div>
       </aside>
     </div>

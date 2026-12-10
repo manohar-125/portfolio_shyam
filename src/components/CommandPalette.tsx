@@ -64,9 +64,9 @@ export function CommandPalette({
         id: "nav-work",
         group: "Sections",
         badge: "JUMP",
-        title: "Pinned Project Showcase",
+        title: "Featured Builds",
         sub: "#work",
-        keywords: "work projects showcase sandbox",
+        keywords: "work projects featured builds",
         action: () => onNavigate("work")
       },
       {

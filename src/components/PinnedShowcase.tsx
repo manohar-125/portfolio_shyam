@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowUpRight, Github, Layers } from "lucide-react";
+import { ArrowUpRight, Code2, Cpu, ExternalLink, Github, Layers } from "lucide-react";
 import type { ProjectItem } from "../types/portfolio";
 import { Magnetic } from "./MagneticButton";
 import { ProjectSandbox } from "./sandboxes/ProjectSandbox";
@@ -11,6 +11,60 @@ gsap.registerPlugin(ScrollTrigger);
 interface PinnedShowcaseProps {
   projects: ProjectItem[];
   onOpenDeepDive: (project: ProjectItem) => void;
+}
+
+function ProjectOverviewPanel({ project }: { project: ProjectItem }) {
+  return (
+    <div className="space-y-4">
+      <div className="rounded-xl border border-[var(--accent)]/30 bg-[var(--accent-soft)] p-3.5">
+        <div className="flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--accent)]">
+          <Cpu className="h-3.5 w-3.5" />
+          <span>System Architecture &amp; Engineering Highlights</span>
+        </div>
+      </div>
+
+      {project.highlights && project.highlights.length > 0 && (
+        <div className="space-y-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)] p-3.5">
+          <div className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-[var(--text-muted)]">
+            <Code2 className="h-3 w-3 text-[var(--accent)]" />
+            <span>Key Deliverables</span>
+          </div>
+          <ul className="space-y-2">
+            {project.highlights.map((h) => (
+              <li
+                key={h}
+                className="flex items-start gap-2 text-xs leading-relaxed text-[var(--text-secondary)]"
+              >
+                <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]" />
+                <span>{h}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      {project.architecture && project.architecture.length > 0 && (
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+          {project.architecture.map((node) => (
+            <div
+              key={node.layer}
+              className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)] p-3"
+            >
+              <div className="font-mono text-[10px] font-semibold text-[var(--accent)]">
+                {node.layer}
+              </div>
+              <div className="mt-0.5 text-xs font-semibold text-[var(--text-primary)]">
+                {node.title}
+              </div>
+              <div className="mt-1 font-mono text-[10px] text-[var(--text-muted)]">
+                {node.tech}
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  );
 }
 
 export function PinnedShowcase({ projects, onOpenDeepDive }: PinnedShowcaseProps) {
@@ -24,7 +78,6 @@ export function PinnedShowcase({ projects, onOpenDeepDive }: PinnedShowcaseProps
     const ctx = gsap.context(() => {
       const mm = gsap.matchMedia();
 
-      // Desktop pinned choreography (>= 1024px)
       mm.add("(min-width: 1024px)", () => {
         if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
@@ -46,7 +99,6 @@ export function PinnedShowcase({ projects, onOpenDeepDive }: PinnedShowcaseProps
         triggerRef.current = st;
       });
 
-      // Mobile & tablet (< 1024px) unpinned vertical scroll-reveal cards
       mm.add("(max-width: 1023px)", () => {
         if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
@@ -113,7 +165,7 @@ export function PinnedShowcase({ projects, onOpenDeepDive }: PinnedShowcaseProps
           </p>
           <div className="mt-2 overflow-hidden">
             <h2 className="work-heading-reveal font-display text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-5xl">
-              Selected Work
+              Featured Builds
             </h2>
           </div>
         </div>
@@ -193,18 +245,34 @@ export function PinnedShowcase({ projects, onOpenDeepDive }: PinnedShowcaseProps
               ))}
             </div>
 
-            <div className="flex flex-wrap items-center gap-3 pt-2">
+            <div className="flex flex-wrap items-center gap-2.5 pt-2">
               <Magnetic strength={0.24}>
                 <button
                   type="button"
                   onClick={() => onOpenDeepDive(activeProject)}
                   data-cursor="DEEP DIVE"
-                  className="inline-flex h-10 items-center gap-2 rounded-full bg-[var(--text-primary)] px-5 text-xs font-semibold text-[var(--bg-primary)] transition hover:bg-[var(--accent)] hover:text-white"
+                  className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[var(--text-primary)] px-4 text-xs font-semibold text-[var(--bg-primary)] transition hover:bg-[var(--accent)] hover:text-white"
                 >
                   <Layers className="h-3.5 w-3.5" />
                   <span>Full Deep-Dive</span>
                 </button>
               </Magnetic>
+
+              {activeProject.liveUrl && (
+                <Magnetic strength={0.24}>
+                  <a
+                    href={activeProject.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-cursor="OPEN ↗"
+                    className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[var(--accent)] px-4 text-xs font-semibold text-white transition hover:opacity-90"
+                  >
+                    <ExternalLink className="h-3.5 w-3.5" />
+                    <span>Live Demo</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </a>
+                </Magnetic>
+              )}
 
               {githubLink && (
                 <Magnetic strength={0.24}>
@@ -213,7 +281,7 @@ export function PinnedShowcase({ projects, onOpenDeepDive }: PinnedShowcaseProps
                     target="_blank"
                     rel="noopener noreferrer"
                     data-cursor="OPEN ↗"
-                    className="inline-flex h-10 items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-4 text-xs font-medium text-[var(--text-primary)] transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                    className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3.5 text-xs font-medium text-[var(--text-primary)] transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
                   >
                     <Github className="h-3.5 w-3.5" />
                     <span>GitHub</span>
@@ -224,12 +292,16 @@ export function PinnedShowcase({ projects, onOpenDeepDive }: PinnedShowcaseProps
             </div>
           </div>
 
-          {/* Right Live Interactive Mini-Sandbox */}
+          {/* Right Panel: Live Sandbox OR Clean Architecture Overview */}
           <div
-            data-cursor="INTERACT"
+            data-cursor={activeProject.sandbox ? "INTERACT" : "OVERVIEW"}
             className="glass-panel col-span-6 rounded-2xl p-5 backdrop-blur-xl transition-colors duration-300"
           >
-            <ProjectSandbox key={activeProject.id} project={activeProject} />
+            {activeProject.sandbox ? (
+              <ProjectSandbox key={activeProject.id} project={activeProject} />
+            ) : (
+              <ProjectOverviewPanel key={activeProject.id} project={activeProject} />
+            )}
           </div>
         </div>
       </div>
@@ -275,23 +347,38 @@ export function PinnedShowcase({ projects, onOpenDeepDive }: PinnedShowcaseProps
                 ))}
               </div>
 
-              <ProjectSandbox project={project} />
+              {project.sandbox ? (
+                <ProjectSandbox project={project} />
+              ) : (
+                <ProjectOverviewPanel project={project} />
+              )}
 
               <div className="flex flex-wrap gap-2 pt-1">
                 <button
                   type="button"
                   onClick={() => onOpenDeepDive(project)}
-                  className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full bg-[var(--text-primary)] px-4 text-xs font-semibold text-[var(--bg-primary)] transition hover:bg-[var(--accent)] hover:text-white"
+                  className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full bg-[var(--text-primary)] px-4 text-xs font-semibold text-[var(--bg-primary)] transition hover:bg-[var(--accent)] hover:text-white"
                 >
                   <Layers className="h-3.5 w-3.5" />
                   <span>Full Deep-Dive</span>
                 </button>
+                {project.liveUrl && (
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full bg-[var(--accent)] px-4 text-xs font-semibold text-white"
+                  >
+                    <ExternalLink className="h-3.5 w-3.5" />
+                    <span>Live Demo ↗</span>
+                  </a>
+                )}
                 {gh && (
                   <a
                     href={gh.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-4 text-xs font-medium text-[var(--text-primary)]"
+                    className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-4 text-xs font-medium text-[var(--text-primary)]"
                   >
                     <Github className="h-3.5 w-3.5" />
                     <span>GitHub ↗</span>

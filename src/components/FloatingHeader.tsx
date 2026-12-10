@@ -1,18 +1,17 @@
 import { useState } from "react";
-import { ArrowUpRight, Menu, Moon, Search, Sun, X } from "lucide-react";
+import { ArrowUpRight, Menu, Moon, Sun, X } from "lucide-react";
 import { useTheme } from "../context/ThemeContext";
 import { Magnetic } from "./MagneticButton";
 
 interface FloatingHeaderProps {
   monogram: string;
   onNavigate: (sectionId: string) => void;
-  onOpenCommand: () => void;
   onOpenResume: () => void;
   onThemeToggled?: (nextTheme: "dark" | "light") => void;
 }
 
 const NAV_LINKS = [
-  { id: "work", label: "Work" },
+  { id: "work", label: "Projects" },
   { id: "stack", label: "Stack" },
   { id: "journey", label: "Journey" },
   { id: "contact", label: "Contact" }
@@ -21,16 +20,11 @@ const NAV_LINKS = [
 export function FloatingHeader({
   monogram,
   onNavigate,
-  onOpenCommand,
   onOpenResume,
   onThemeToggled
 }: FloatingHeaderProps) {
   const { theme, toggleTheme } = useTheme();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-
-  const isMac =
-    typeof navigator !== "undefined" &&
-    /Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent);
 
   const handleThemeClick = () => {
     const next = toggleTheme();
@@ -55,8 +49,8 @@ export function FloatingHeader({
           <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[var(--accent)]/40 bg-[var(--accent-soft)] font-mono text-[11px] font-semibold text-[var(--accent)]">
             {monogram}
           </span>
-          <span className="truncate font-mono text-xs font-medium tracking-wide text-[var(--text-primary)]">
-            SHYAM.DEV
+          <span className="truncate text-xs font-semibold tracking-tight text-[var(--text-primary)] sm:text-sm">
+            Shyam Manohar
           </span>
         </button>
 
@@ -76,20 +70,6 @@ export function FloatingHeader({
 
         {/* Right Controls */}
         <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
-          <button
-            type="button"
-            onClick={onOpenCommand}
-            data-cursor="SEARCH"
-            aria-label="Open command palette"
-            className="hidden h-8 items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-3 font-mono text-[11px] text-[var(--text-secondary)] transition hover:border-[var(--accent)]/50 hover:text-[var(--text-primary)] sm:inline-flex"
-          >
-            <Search className="h-3 w-3" />
-            <span className="hidden md:inline">Quick Jump</span>
-            <kbd className="rounded border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-1.5 py-0.5 text-[10px] text-[var(--text-primary)]">
-              {isMac ? "⌘K" : "Ctrl K"}
-            </kbd>
-          </button>
-
           <button
             type="button"
             onClick={handleThemeClick}
@@ -117,8 +97,7 @@ export function FloatingHeader({
               data-cursor="OPEN ↗"
               className="inline-flex h-8 items-center gap-1 rounded-full bg-[var(--accent)] px-3 text-xs font-semibold text-white transition hover:opacity-90 sm:px-3.5"
             >
-              <span className="hidden xs:inline sm:inline">Resume</span>
-              <span className="xs:hidden sm:hidden">CV</span>
+              <span>Resume</span>
               <ArrowUpRight className="h-3.5 w-3.5" />
             </button>
           </Magnetic>
@@ -141,17 +120,6 @@ export function FloatingHeader({
               </button>
             ))}
           </div>
-          <button
-            type="button"
-            onClick={() => {
-              setMobileMenuOpen(false);
-              onOpenCommand();
-            }}
-            className="mt-2 flex min-h-[42px] w-full items-center justify-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-3 text-xs font-medium text-[var(--text-secondary)]"
-          >
-            <Search className="h-3.5 w-3.5" />
-            <span>Open Quick Command Palette</span>
-          </button>
         </div>
       )}
     </header>

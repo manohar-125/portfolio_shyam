@@ -173,7 +173,6 @@ function PortfolioWorkspace() {
       <FloatingHeader
         monogram={data.monogram || "SMG"}
         onNavigate={navigateToSection}
-        onOpenCommand={() => setIsCommandOpen(true)}
         onOpenResume={() => setIsResumeOpen(true)}
         onThemeToggled={(next) =>
           showToast(`Switched to ${next === "dark" ? "Dark" : "Light"} mode`)

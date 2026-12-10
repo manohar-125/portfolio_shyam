@@ -1,6 +1,5 @@
 import { useMemo, useState } from "react";
 import {
-  AlertTriangle,
   CheckCircle2,
   Database,
   Play,
@@ -8,7 +7,6 @@ import {
   RotateCcw,
   ShieldAlert,
   ShieldCheck,
-  Sparkles,
   Wallet
 } from "lucide-react";
 import type { ProjectItem } from "../../types/portfolio";
@@ -19,6 +17,7 @@ interface ProjectSandboxProps {
 
 export function ProjectSandbox({ project }: ProjectSandboxProps) {
   const type = project.sandbox?.type;
+  if (!type) return null;
 
   return (
     <div className="space-y-4">
@@ -27,7 +26,7 @@ export function ProjectSandbox({ project }: ProjectSandboxProps) {
           {project.sandbox?.title || "Interactive Project Sandbox"}
         </div>
         <p className="mt-1 text-xs text-[var(--text-secondary)]">
-          {project.sandbox?.subtitle || "Interact with a live client-side simulation of this system."}
+          {project.sandbox?.subtitle}
         </p>
       </div>
 
@@ -35,13 +34,12 @@ export function ProjectSandbox({ project }: ProjectSandboxProps) {
       {type === "expense-tracker" && <ExpenseTrackerSandbox />}
       {type === "rbac-api" && <RbacApiSandbox />}
       {type === "graph-coloring" && <GraphColoringSandbox />}
-      {type === "workflow-stepper" && <WorkflowStepperSandbox />}
     </div>
   );
 }
 
 /* ==========================================================================
-   1. HRMS AI — Hybrid RAG & Tool-Routing Simulator
+   1. HRMS AI — Preset Hybrid RAG & Tool-Routing Scenarios
    ========================================================================== */
 interface RagScenario {
   id: string;
@@ -88,73 +86,23 @@ const RAG_SCENARIOS: RagScenario[] = [
 
 function RagRouterSandbox() {
   const [selectedId, setSelectedId] = useState<string>("wfh");
-  const [customQuery, setCustomQuery] = useState("");
-  const [activeResult, setActiveResult] = useState<RagScenario>(RAG_SCENARIOS[0]);
-
-  const runCustomQuery = () => {
-    const q = customQuery.trim();
-    if (!q) return;
-    const lower = q.toLowerCase();
-    if (
-      lower.includes("plate") ||
-      lower.includes("vehicle") ||
-      lower.includes("face") ||
-      lower.includes("camera")
-    ) {
-      setActiveResult({
-        id: "custom",
-        query: q,
-        route: "VISION_API",
-        cacheHit: false,
-        source: "Intent Router → Vision Detection API → Ollama",
-        latencyMs: 88,
-        response: `Routed "${q}" to Computer Vision detection pipeline and summarized structured detection metadata.`
-      });
-    } else if (
-      lower.includes("leave") ||
-      lower.includes("salary") ||
-      lower.includes("emp") ||
-      lower.includes("attendance")
-    ) {
-      setActiveResult({
-        id: "custom",
-        query: q,
-        route: "HRMS_API_TOOL",
-        cacheHit: false,
-        source: "Tool Planner → Pydantic Validator → HRMS REST API",
-        latencyMs: 61,
-        response: `Validated tool parameters for "${q}", queried live HRMS REST endpoint, and synthesized response via Ollama.`
-      });
-    } else {
-      setActiveResult({
-        id: "custom",
-        query: q,
-        route: "POLICY_RAG",
-        cacheHit: false,
-        source: "Sentence-Transformers → ChromaDB Top-K Retrieval",
-        latencyMs: 54,
-        response: `Retrieved top policy chunks from ChromaDB for "${q}" and generated a grounded answer with source attribution.`
-      });
-    }
-  };
+  const activeResult =
+    RAG_SCENARIOS.find((s) => s.id === selectedId) ?? RAG_SCENARIOS[0];
 
   return (
     <div className="space-y-3">
       <div className="space-y-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)] p-3 sm:p-3.5">
         <div className="font-mono text-[11px] uppercase text-[var(--text-muted)]">
-          1. Dispatch Sample Query to POST /chat
+          1. Preset Query Scenarios (POST /chat)
         </div>
         <div className="space-y-1.5">
           {RAG_SCENARIOS.map((sc) => (
             <button
               key={sc.id}
               type="button"
-              onClick={() => {
-                setSelectedId(sc.id);
-                setActiveResult(sc);
-              }}
+              onClick={() => setSelectedId(sc.id)}
               className={`flex w-full items-center justify-between gap-2 rounded-lg border px-2.5 py-2 text-left text-xs transition ${
-                selectedId === sc.id && activeResult.id === sc.id
+                selectedId === sc.id
                   ? "border-[var(--accent)] bg-[var(--bg-subtle)] text-[var(--text-primary)]"
                   : "border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
               }`}
@@ -165,25 +113,6 @@ function RagRouterSandbox() {
               </span>
             </button>
           ))}
-        </div>
-
-        <div className="flex flex-col gap-2 pt-1 sm:flex-row">
-          <input
-            type="text"
-            value={customQuery}
-            onChange={(e) => setCustomQuery(e.target.value)}
-            onKeyDown={(e) => e.key === "Enter" && runCustomQuery()}
-            placeholder="Or test a custom HR / policy / vision query..."
-            className="min-h-[38px] flex-1 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-1.5 text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none"
-          />
-          <button
-            type="button"
-            onClick={runCustomQuery}
-            className="inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-lg bg-[var(--accent)] px-3.5 py-1.5 text-xs font-semibold text-white transition hover:opacity-90"
-          >
-            <Sparkles className="h-3.5 w-3.5" />
-            <span>Route</span>
-          </button>
         </div>
       </div>
 
@@ -720,142 +649,6 @@ function GraphColoringSandbox() {
               </div>
             );
           })}
-        </div>
-      </div>
-    </div>
-  );
-}
-
-/* ==========================================================================
-   5. DriveEase — License Workflow State Machine Stepper
-   ========================================================================== */
-const WORKFLOW_STATES = [
-  {
-    step: "01",
-    name: "Application & Document Upload",
-    actor: "Applicant",
-    precondition: "Candidate registers via MERN auth and uploads identity/age proof."
-  },
-  {
-    step: "02",
-    name: "Supervisor Verification",
-    actor: "Supervisor",
-    precondition: "Supervisor reviews candidate documents and unlocks proctored learner test."
-  },
-  {
-    step: "03",
-    name: "Proctored Learner Test",
-    actor: "Applicant",
-    precondition: "Automated MCQ assessment scored via Express API with pass threshold."
-  },
-  {
-    step: "04",
-    name: "Practical Road Evaluation",
-    actor: "Supervisor",
-    precondition: "Supervisor rates road test categories and commits assessment results."
-  },
-  {
-    step: "05",
-    name: "PDF License Issued",
-    actor: "Admin",
-    precondition: "Admin approves final candidate status and triggers PDF license generation."
-  }
-];
-
-function WorkflowStepperSandbox() {
-  const [currentIdx, setCurrentIdx] = useState(1);
-  const [flagged, setFlagged] = useState(false);
-
-  const current = WORKFLOW_STATES[currentIdx];
-
-  return (
-    <div className="space-y-3">
-      <div className="space-y-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)] p-3 sm:p-3.5">
-        {WORKFLOW_STATES.map((st, idx) => {
-          const isCurrent = idx === currentIdx;
-          const isDone = idx < currentIdx;
-
-          return (
-            <button
-              key={st.step}
-              type="button"
-              onClick={() => {
-                setFlagged(false);
-                setCurrentIdx(idx);
-              }}
-              className={`flex w-full items-center justify-between gap-2 rounded-lg border px-2.5 py-1.5 text-left transition ${
-                isCurrent
-                  ? flagged
-                    ? "border-amber-500/60 bg-amber-500/10"
-                    : "border-[var(--accent)] bg-[var(--accent-soft)]"
-                  : isDone
-                  ? "border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-[var(--text-primary)]"
-                  : "border-[var(--border-subtle)] bg-[var(--bg-subtle)] text-[var(--text-muted)]"
-              }`}
-            >
-              <div className="flex min-w-0 items-center gap-2">
-                <span className="shrink-0 font-mono text-[11px] font-semibold text-[var(--accent)]">
-                  {st.step}
-                </span>
-                <span className="truncate text-xs font-medium text-[var(--text-primary)]">
-                  {st.name}
-                </span>
-              </div>
-              <span className="shrink-0 rounded border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2 py-0.5 font-mono text-[10px] text-[var(--text-secondary)]">
-                {st.actor}
-              </span>
-            </button>
-          );
-        })}
-      </div>
-
-      <div className="space-y-2.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)] p-3 sm:p-3.5">
-        <div className="flex items-center justify-between gap-2">
-          <span className="font-mono text-[11px] uppercase text-[var(--text-muted)]">
-            Active State Guard
-          </span>
-          {flagged && (
-            <span className="inline-flex items-center gap-1 font-mono text-[11px] text-amber-500">
-              <AlertTriangle className="h-3.5 w-3.5" />
-              Re-upload Requested
-            </span>
-          )}
-        </div>
-        <p className="text-xs leading-relaxed text-[var(--text-secondary)]">
-          {flagged
-            ? "Exception branch triggered: Applicant notified to re-submit readable identity proof before progressing."
-            : current.precondition}
-        </p>
-
-        <div className="flex flex-wrap gap-2 pt-1">
-          <button
-            type="button"
-            disabled={currentIdx >= WORKFLOW_STATES.length - 1}
-            onClick={() => {
-              setFlagged(false);
-              setCurrentIdx((i) => Math.min(WORKFLOW_STATES.length - 1, i + 1));
-            }}
-            className="min-h-[36px] rounded-lg bg-[var(--accent)] px-3 py-1.5 text-xs font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
-          >
-            Advance State →
-          </button>
-          <button
-            type="button"
-            onClick={() => setFlagged((f) => !f)}
-            className="min-h-[36px] rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-3 py-1.5 text-xs font-medium text-[var(--text-primary)] transition hover:border-amber-500/50"
-          >
-            {flagged ? "Clear Exception" : "Simulate Exception"}
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              setFlagged(false);
-              setCurrentIdx(0);
-            }}
-            className="min-h-[36px] rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-1.5 text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-          >
-            Reset
-          </button>
         </div>
       </div>
     </div>

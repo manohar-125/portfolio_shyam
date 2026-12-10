@@ -11,7 +11,7 @@
   "about": "Software engineer experienced across full-stack web and mobile development, backend architecture, databases, cloud infrastructure, and applied machine learning. Focused on writing clean, maintainable code and solving real-world engineering problems.",
   "kpis": [
     {
-      "value": "BrickX.ai",
+      "value": "brickX.ai",
       "label": "Associate Software Engineer"
     },
     {
@@ -20,7 +20,7 @@
     },
     {
       "value": "AIR 919",
-      "label": "NIMCET Top 2% · 150+ LeetCode"
+      "label": "NIMCET Top 2% · 200+ LeetCode"
     }
   ],
   "skills": [
@@ -134,8 +134,8 @@
       ],
       "sandbox": {
         "type": "rag-router",
-        "title": "Interactive Hybrid RAG & Tool-Router Simulator",
-        "subtitle": "Dispatch employee queries to inspect Redis cache lookup, intent routing (Policy RAG vs. HRMS REST vs. Vision API), and grounded output."
+        "title": "Hybrid RAG & Tool-Routing Scenarios",
+        "subtitle": "Select a predefined query scenario to inspect Redis cache lookup, intent routing (Policy RAG vs. HRMS REST vs. Vision API), and grounded output."
       }
     },
     {
@@ -184,12 +184,7 @@
           "detail": "Stores user profiles, verification records, test scores, and license state transitions.",
           "tech": "MongoDB"
         }
-      ],
-      "sandbox": {
-        "type": "workflow-stepper",
-        "title": "Interactive Driving License Lifecycle Simulator",
-        "subtitle": "Step through Applicant, Supervisor, and Admin state transitions or simulate document rejection branches."
-      }
+      ]
     },
     {
       "id": "expense-tracker-v2",
@@ -253,6 +248,7 @@
       "metrics": "O(V + E) Greedy Graph Coloring · 0 Clashes · Preference Allotment",
       "description": "Developed at SCIS, University of Hyderabad with two integrated modules: an automated clash-free Timetable Scheduler using greedy graph coloring and an Elective Allocation System optimizing student course preferences.",
       "stack": ["Python", "Graph Coloring", "Data Structures", "Algorithms"],
+      "liveUrl": "https://timetable-schedular-gv6c.onrender.com/",
       "links": [
         {
           "label": "Source Code",
@@ -354,17 +350,17 @@
   "experience": [
     {
       "title": "Associate Software Engineer — Full-Time",
-      "company": "BrickX.ai",
+      "company": "brickX.ai",
       "period": "Sep 2026 – Present",
-      "description": "Developing and deploying production features for Construction OS using NestJS, Next.js, React Native, PostgreSQL, and Google Cloud. Integrating AI models and agents to analyze text, images, videos, and call recordings for insights, forecasting, and proactive project alerts, alongside multi-tenant architecture, RBAC, and tenant isolation.",
-      "highlights": ["NestJS", "Next.js", "React Native", "PostgreSQL", "GCP", "AI Agents", "Multi-Tenant RBAC"]
+      "description": "Building a unified construction management platform that streamlines construction workflows, brings end-to-end project transparency, accelerates issue resolution, and centralizes team and client communication all in one place—engineered across full-stack web, mobile, and AI-assisted workflows.",
+      "highlights": ["NestJS", "Next.js", "React Native", "PostgreSQL", "GCP", "AI Workflows", "RBAC"]
     },
     {
       "title": "Full Stack Developer Intern",
-      "company": "BrickX.ai",
+      "company": "brickX.ai",
       "period": "Jun 2026 – Aug 2026",
-      "description": "Contributed to Construction OS by developing application features and backend services in an Agile environment. Worked across core application workflows, testing, debugging, and end-to-end feature delivery.",
-      "highlights": ["Construction OS", "Backend Services", "Agile Delivery"]
+      "description": "Contributed to the brickX.ai construction management platform by developing application features and backend services in an Agile environment across core workflows, testing, debugging, and end-to-end feature delivery.",
+      "highlights": ["brickX.ai", "Backend Services", "Agile Delivery"]
     },
     {
       "title": "AI Engineer Intern",
@@ -395,12 +391,12 @@
   "achievements": [
     "AIR 919 in NIMCET 2024 — Top 2% among 40,000+ candidates.",
     "GirlScript Summer of Code 2025 Contributor.",
-    "Solved 150+ DSA problems on LeetCode."
+    "Solved 200+ DSA problems on LeetCode."
   ],
   "resume": {
     "file": "Shyam_Resume.pdf",
     "label": "Download Resume",
-    "description": "Latest resume — Associate Software Engineer | Full Stack Developer | AI Engineer."
+    "description": "Latest resume — Software Engineer | Full-Stack Developer | ML & Systems."
   },
   "socials": {
     "email": "shyam.manohar1807@gmail.com",

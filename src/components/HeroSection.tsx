@@ -105,9 +105,16 @@ export function HeroSection({
                 </span>
               </p>
 
-              <h1 className="mt-3 break-words font-display text-4xl font-extrabold uppercase leading-[0.95] tracking-tight text-[var(--text-primary)] sm:text-5xl lg:text-6xl">
+              <h1 className="mt-3 break-normal font-display text-[2.1rem] font-extrabold uppercase leading-[0.98] tracking-tight text-[var(--text-primary)] sm:text-4xl lg:text-[2.65rem] xl:text-[3.25rem]">
                 <span className="block overflow-hidden">
-                  <span className="hero-line block">{data.name}</span>
+                  <span className="hero-line block">
+                    {data.name.split(" ").map((word, idx, arr) => (
+                      <span key={`${word}-${idx}`}>
+                        <span className="inline-block whitespace-nowrap">{word}</span>
+                        {idx < arr.length - 1 ? " " : ""}
+                      </span>
+                    ))}
+                  </span>
                 </span>
               </h1>
             </div>
@@ -126,14 +133,14 @@ export function HeroSection({
 
           {/* Streamlined Quick-Connect Bar */}
           <div className="hero-fade relative z-10 mt-7 flex flex-wrap items-center gap-3">
-            <div className="glass-panel grid w-full grid-cols-2 gap-2 rounded-2xl p-2 backdrop-blur-xl transition-colors duration-300 sm:inline-flex sm:w-auto sm:flex-wrap sm:items-center sm:gap-2.5">
+            <div className="glass-panel grid w-full grid-cols-2 gap-2 rounded-2xl p-1.5 backdrop-blur-xl transition-colors duration-300 sm:inline-flex sm:w-auto sm:flex-wrap sm:items-center sm:gap-2">
               {email && (
                 <Magnetic strength={0.25} className="w-full sm:w-auto">
                   <button
                     type="button"
                     onClick={onCopyEmail}
                     data-cursor="COPY"
-                    className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-[var(--text-primary)] px-4 text-xs font-semibold text-[var(--bg-primary)] transition duration-200 hover:-translate-y-0.5 hover:bg-[var(--accent)] hover:text-white sm:w-auto"
+                    className="inline-flex min-h-[34px] w-full items-center justify-center gap-1.5 rounded-xl bg-[var(--text-primary)] px-3 py-1.5 text-xs font-semibold text-[var(--bg-primary)] transition duration-200 hover:-translate-y-0.5 hover:bg-[var(--accent)] hover:text-white sm:w-auto"
                   >
                     {copiedEmail ? (
                       <>
@@ -157,7 +164,7 @@ export function HeroSection({
                     target="_blank"
                     rel="noopener noreferrer"
                     data-cursor="OPEN ↗"
-                    className="inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-3.5 text-xs font-medium text-[var(--text-primary)] transition duration-200 hover:-translate-y-0.5 hover:border-[var(--accent)] hover:text-[var(--accent)] sm:w-auto"
+                    className="inline-flex min-h-[34px] w-full items-center justify-center gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-3 py-1.5 text-xs font-medium text-[var(--text-primary)] transition duration-200 hover:-translate-y-0.5 hover:border-[var(--accent)] hover:text-[var(--accent)] sm:w-auto"
                   >
                     <Github className="h-3.5 w-3.5" />
                     <span>GitHub</span>
@@ -172,7 +179,7 @@ export function HeroSection({
                     target="_blank"
                     rel="noopener noreferrer"
                     data-cursor="OPEN ↗"
-                    className="inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-3.5 text-xs font-medium text-[var(--text-primary)] transition duration-200 hover:-translate-y-0.5 hover:border-[var(--accent)] hover:text-[var(--accent)] sm:w-auto"
+                    className="inline-flex min-h-[34px] w-full items-center justify-center gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-3 py-1.5 text-xs font-medium text-[var(--text-primary)] transition duration-200 hover:-translate-y-0.5 hover:border-[var(--accent)] hover:text-[var(--accent)] sm:w-auto"
                   >
                     <Linkedin className="h-3.5 w-3.5" />
                     <span>LinkedIn</span>
@@ -187,7 +194,7 @@ export function HeroSection({
                     target="_blank"
                     rel="noopener noreferrer"
                     data-cursor="OPEN ↗"
-                    className="inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-3.5 text-xs font-medium text-[var(--text-primary)] transition duration-200 hover:-translate-y-0.5 hover:border-[var(--accent)] hover:text-[var(--accent)] sm:w-auto"
+                    className="inline-flex min-h-[34px] w-full items-center justify-center gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-3 py-1.5 text-xs font-medium text-[var(--text-primary)] transition duration-200 hover:-translate-y-0.5 hover:border-[var(--accent)] hover:text-[var(--accent)] sm:w-auto"
                   >
                     <Code2 className="h-3.5 w-3.5" />
                     <span>LeetCode</span>
@@ -199,11 +206,11 @@ export function HeroSection({
             <button
               type="button"
               onClick={onScrollToWork}
-              aria-label="Jump to Selected Work"
-              data-cursor="WORK"
-              className="hidden h-11 w-11 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-[var(--text-secondary)] transition hover:border-[var(--accent)] hover:text-[var(--accent)] sm:inline-flex"
+              aria-label="Jump to Featured Builds"
+              data-cursor="PROJECTS"
+              className="hidden h-9 w-9 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-[var(--text-secondary)] transition hover:border-[var(--accent)] hover:text-[var(--accent)] sm:inline-flex"
             >
-              <ArrowDown className="h-4 w-4" />
+              <ArrowDown className="h-3.5 w-3.5" />
             </button>
           </div>
         </div>

@@ -132,7 +132,7 @@ export function IdentityMedallion({ data }: IdentityMedallionProps) {
         aria-expanded={isOpen}
         aria-label={`Inspect profile details for ${data.name}`}
         data-cursor="PROFILE"
-        className="relative block h-28 w-28 cursor-pointer bg-transparent p-0 focus-visible:rounded-full sm:h-36 sm:w-36"
+        className="relative block h-[136px] w-[136px] cursor-pointer bg-transparent p-0 focus-visible:rounded-full sm:h-[164px] sm:w-[164px]"
       >
         <img
           src={data.profileImage}
